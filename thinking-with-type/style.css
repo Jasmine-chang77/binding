@@ -202,13 +202,25 @@ article {
 	display: grid;
 
 	h2 {
+		position: sticky;
+		inset-block-start: var(--nav-height);
+		
+		background-color: var(--paper);
+		border: var(--border) solid var(--stroke);
+		border-radius: var(--corners);
+
+		font-size: var(--text-nav);
 		font-weight: 600;
 		line-height: var(--leading-tight);
 		text-transform: uppercase;
 		letter-spacing: var(--tracking-caps);
-		padding-block-end: var(--space-s);
-		padding-block-start: var(--space-xl);
+		padding-block: calc(var(--space-s) * 1.5);
+		text-align: center;
 		text-wrap: balance;
+	}
+
+	.section-number {
+		&::before { content: '§'; }
 	}
 
 	p + p {
@@ -233,12 +245,13 @@ article {
 article > section {
 	display: grid;
 
-	> :not(blockquote, dl, .blank-row) {
+	> :not(blockquote, dl, h2, .blank-row) {
 		background-color: var(--paper);
 		padding-inline: max(var(--pad), calc((100% - var(--line-length)) / 2));
 	}
 
-	> :first-child,
+	> :first-child:not(h2),
+	> h2 + *,
 	> .blank-row + :not(blockquote, dl, .blank-row) {
 		padding-block-start: var(--space-xl);
 		border-block-start: var(--border) solid var(--stroke);
@@ -248,21 +261,6 @@ article > section {
 	> :not(blockquote, dl):has(+ .blank-row) {
 		padding-block-end: var(--space-xl);
 		border-block-end: var(--border) solid var(--stroke);
-	}
-
-	.section-number {
-		display: block;
-		text-align: center;
-		font-size: calc(var(--text-nav) * 1.8);
-		font-weight: 500;
-		line-height: var(--leading-tight);
-		background-color: var(--paper);
-		border: var(--border) solid var(--stroke);
-		border-radius: var(--corners);
-		padding-block: var(--space-m);
-
-		&::before { content: '– §'; }
-		&::after  { content: ' –'; }
 	}
 }
 
