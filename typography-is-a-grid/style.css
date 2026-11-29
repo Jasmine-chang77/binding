@@ -91,12 +91,12 @@ header {
 
 	@media (width > 768px) {
 		position: sticky;
-		inset-block-start: 0;
-		block-size: 100vh;
+		inset-block-start: var(--nav-height);
+		align-self: start;
+		block-size: calc(100vh - var(--nav-height));
 
-		grid-template-rows: auto auto auto auto 1fr;
+		grid-template-rows: auto auto auto 1fr;
 		grid-template-areas:
-			'nav'
 			'byline'
 			'title'
 			'source'
@@ -125,10 +125,14 @@ nav {
 
 	ul {
 		display: flex;
-		justify-content: space-between;
 		align-items: center;
-		padding-inline: max(var(--pad), calc((100% - var(--line-length)) / 2));
+		padding-inline: var(--pad);
+		gap: var(--space-l);
 		block-size: var(--nav-height);
+
+		li:first-child {
+			margin-inline-end: auto;
+		}
 	}
 }
 
