@@ -10,3 +10,20 @@
 .geometric-sans { font-family: "Jost", sans-serif; }
 
 
+nav a[aria-current] {
+	position: relative;
+	padding: 0.5rem;
+}
+
+.corner {
+	position: absolute;
+	inline-size: 0.6rem;
+	block-size: 0.6rem;
+}
+
+/* The SVG is drawn as the bottom-left piece; I rotate it to reach the other corners. */
+/* https://typography-interaction-2627.github.io/topic/advanced-css/#transform-function */
+.bottom-left { inset-block-end: 0;   inset-inline-start: 0; }
+.top-left { inset-block-start: 0; inset-inline-start: 0; rotate: 90deg; }
+.top-right { inset-block-start: 0; inset-inline-end: 0;   rotate: 180deg; }
+.bottom-right { inset-block-end: 0;   inset-inline-end: 0;   rotate: 270deg; }
