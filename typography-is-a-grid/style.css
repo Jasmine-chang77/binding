@@ -48,6 +48,7 @@ body {
 	font-family: 'Newsreader', serif;
 	font-size: var(--text-body);
 	line-height: var(--leading-body);
+	padding-block-start: var(--nav-height);
 
 	display: grid;
 	grid-template-columns: 1fr;
@@ -118,6 +119,10 @@ nav {
 	background-color: var(--paper);
 	border: var(--border) solid var(--stroke);
 
+	position: fixed;
+	inset-block-start: 0;
+	inset-inline: 0;
+
 	ul {
 		display: flex;
 		justify-content: space-between;
@@ -132,7 +137,7 @@ nav {
 	font-size: var(--text-small);
 	text-transform: uppercase;
 	letter-spacing: var(--tracking-caps);
-	padding-block-start: calc(var(--space-m) * 3);
+	padding-block-start: calc(var(--space-m) * 3.5);
 }
 
 .source {
@@ -141,6 +146,7 @@ nav {
 	text-transform: uppercase;
 	letter-spacing: var(--tracking-caps);
 	text-align: end;
+	padding-block-end: calc(var(--space-m) * 2);
 
 	a::after { content: ' →'; }
 }
@@ -241,9 +247,6 @@ article > section {
 	}
 
 	.section-number {
-		position: sticky;
-		inset-block-start: 0;
-
 		display: block;
 		text-align: center;
 		font-size: calc(var(--text-nav) * 1.8);
