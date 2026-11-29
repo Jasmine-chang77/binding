@@ -172,6 +172,12 @@ header > h1 {
 	font-size: var(--text-title);
 	font-weight: 500;
 	line-height: var(--leading-title);
+
+	@media (width > 768px) {
+		/* I want the title to always fit in the left column. vw makes the size follow the screen width, and clamp keeps it between a smallest and largest size, so it never gets bigger than my normal title size. */
+		/* https://developer.mozilla.org/en-US/docs/Web/CSS/clamp */
+		font-size: clamp(2rem, 4.2vw, var(--text-title));
+	}
 }
 
 h1 > span {
