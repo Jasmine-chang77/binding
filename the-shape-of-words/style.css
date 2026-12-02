@@ -8,6 +8,7 @@
 	--paper: #FAF9F6;
 	--black: #000000;
 	--stroke: #D7D7D7;
+	--accent: #D63A1F;
 
 	/* Type scale */
 	--text-small: 0.8rem;
@@ -43,6 +44,21 @@
 	--space-l: 3rem;
 	--space-xl: 3.6rem;
 	--line-length: 36rem;
+}
+
+/* I want the Top link to glide back up instead of jumping, so I set scroll-behavior to smooth. */
+/* https://developer.mozilla.org/en-US/docs/Web/CSS/scroll-behavior */
+@media (prefers-reduced-motion: no-preference) {
+	html {
+		scroll-behavior: smooth;
+	}
+}
+
+/* I want highlighted text to use my rubric red, so selecting text feels like marking it in red ink. */
+/* https://developer.mozilla.org/en-US/docs/Web/CSS/::selection */
+::selection {
+	background-color: var(--red);
+	color: var(--paper);
 }
 
 body {
@@ -137,6 +153,8 @@ nav {
 			margin-inline-end: auto;
 		}
 	}
+
+	a[aria-current] { color: var(--accent); }
 }
 
 .byline {
@@ -255,8 +273,10 @@ article {
 }
 
 .uppercase {
+	font-weight: 500;
 	text-transform: uppercase;
 	letter-spacing: var(--tracking-caps);
+	color: var(--accent);
 }
 
 article > section {

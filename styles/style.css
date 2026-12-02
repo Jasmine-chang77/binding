@@ -83,7 +83,13 @@ header {
 }
 
 /* Corner */
-.type { --corners: calc(var(--radius) * 1.75); }
+.type {
+	--corners: var(--radius);
+
+	@media (width > 768px) {
+		--corners: calc(var(--radius) * 1.75);
+	}
+}
 .shape { --corners: 0 calc(var(--radius) * 1.75); }
 .grid { --corners: calc(var(--radius) * 1.75) 0; }
 
