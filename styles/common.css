@@ -58,6 +58,7 @@
 html {
 	/* I want the Top link to glide back up instead of jumping, so I set scroll-behavior to smooth. People who turn on "reduce motion" still get the instant jump. */
 	/* https://developer.mozilla.org/en-US/docs/Web/CSS/scroll-behavior */
+	/* AI help: https://github.com/Jasmine-chang77/binding/blob/main/ai-chats/04-smooth-scrolling.md */
 	@media (prefers-reduced-motion: no-preference) {
 		scroll-behavior: smooth;
 	}
@@ -73,6 +74,7 @@ body {
 
 /* I want highlighted text to use my rubric red, so selecting text feels like marking it in red ink. */
 /* https://developer.mozilla.org/en-US/docs/Web/CSS/::selection */
+/* AI help: https://github.com/Jasmine-chang77/binding/blob/main/ai-chats/03-highlighted-text-color.md*/
 ::selection {
 	background-color: var(--black);
 	color: var(--accent);

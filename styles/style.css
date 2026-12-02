@@ -125,7 +125,7 @@ h1 {
 /* I want the plus to turn into a minus when a reading is open, so people know they can click again to close it. I learned that <details> gets an [open] attribute when it is opened, so I used details[open] to change the symbol. */
 /* https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#open */
 /* https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Attribute_selectors */
-/* AI help: see ai-chats/01-details-open-attribute.md */
+/* AI help: https://github.com/Jasmine-chang77/binding/blob/main/ai-chats/01-details-open-attribute.md */
 .readings details[open] h2::after {
 	content: ' −';
 }

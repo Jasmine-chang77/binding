@@ -161,6 +161,8 @@ article {
 	display: grid;
 
 	h2 {
+		/* I want to change the sticky color after it stucks to the top, but after asking AI, I think it is too hard to achieve only using HTML and CSS, so I gave up, but the chat is pasted below. */
+		/* AI help: https://github.com/Jasmine-chang77/binding/blob/main/ai-chats/02-change-sticky-stuck-color.md */
 		position: sticky;
 		inset-block-start: var(--nav-height);
 
