@@ -32,10 +32,11 @@
 	--tracking-squeezed: -0.8rem;
 
 	/* Spacing */
-	--offset: 0.15rem;  /* underline offset */
-	--radius: 1.75rem;     /* cell corners */
-	--corners: 0 var(--radius);
+	--offset: 0.15rem;
+	--radius: 1rem;     /* cell corners */
+	--corners: var(--radius);
 	--border: 0.05rem;
+	--frame: 0.5rem;
 
 	--pad: 1.2rem;      /* inside a cell */
 	--blank: 3.2rem;    /* height of a row of empty cells */
@@ -47,15 +48,12 @@
 	--space-l: 3rem;
 	--space-xl: 3.6rem;
 	--line-length: 36rem;
-}
 
-.humanist { font-family: "EB Garamond", serif; }
-.transitional { font-family: "Baskervville", serif; }
-.modern { font-family: "Bodoni Moda", serif; }
-.slab { font-family: "Besley", serif; }
-.humanist-sans { font-family: "Cabin", sans-serif; }
-.transitional-sans { font-family: "Inter", sans-serif; }
-.geometric-sans { font-family: "Jost", sans-serif; }
+	/* SVG */
+	--icon-gap: 0.15em;
+	--icon-size: 1em;
+	--icon-inline: 0.6rem;
+}
 
 html {
 	/* I want the Top link to glide back up instead of jumping, so I set scroll-behavior to smooth. People who turn on "reduce motion" still get the instant jump. */
@@ -65,6 +63,14 @@ html {
 	}
 }
 
+body {
+	background-color: var(--black);
+	color: var(--black);
+	font-family: 'Newsreader', serif;
+	font-size: var(--text-body);
+	line-height: var(--leading-body);
+}
+
 /* I want highlighted text to use my rubric red, so selecting text feels like marking it in red ink. */
 /* https://developer.mozilla.org/en-US/docs/Web/CSS/::selection */
 ::selection {
@@ -72,15 +78,40 @@ html {
 	color: var(--accent);
 }
 
+/* Paragraph first letter */
+.uppercase {
+	font-weight: 500;
+	text-transform: uppercase;
+	letter-spacing: var(--tracking-caps);
+	color: var(--accent);
+}
+
+/* Keyboard focus: also "where you are" */
+:focus-visible {
+	outline: var(--offset) solid var(--accent);
+	outline-offset: var(--offset);
+}
+
+/* Type classification */
+.humanist { font-family: "EB Garamond", serif; }
+.transitional { font-family: "Baskervville", serif; }
+.modern { font-family: "Bodoni Moda", serif; }
+.slab { font-family: "Besley", serif; }
+.humanist-sans { font-family: "Cabin", sans-serif; }
+.transitional-sans { font-family: "Inter", sans-serif; }
+.geometric-sans { font-family: "Jost", sans-serif; }
+
+
+/* Corner motif on the current page in nav */
 nav a[aria-current] {
 	position: relative;
-	padding: 0.5rem;
+	padding: var(--frame);
 }
 
 .corner {
 	position: absolute;
-	inline-size: 0.6rem;
-	block-size: 0.6rem;
+	inline-size: var(--icon-inline);
+	block-size: var(--icon-inline);
 }
 
 /* The SVG is drawn as the bottom-left piece; I rotate it to reach the other corners. */

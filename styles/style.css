@@ -1,57 +1,14 @@
 :root {
-	/* Color */
-	--paper: #FAF9F6;
-	--black: #000000;
-	--stroke: #D7D7D7;
+	/* Title */
+	--title-mobile: clamp(3rem, 20vw, 9rem);
+	--title-desktop: clamp(3rem, 16vw, 15rem);
+	--title-space: 0.25em;
 
-	/* Type scale */
-	--text-small: 0.8rem;
-	--text-nav: 1rem;
-	--text-body: 1.15rem;
-	--text-quote: 2rem;
-	--text-specimen: 2.1rem;
-	--text-punctuation: 2.5rem;
-	--text-title: 3.8rem;
-
-	--leading-body: 1.75;
-	--leading-quote: 1.45;
-	--leading-title: 1.2;
-	--leading-tight: 1.15;
-	--tracking-caps: 0.05em;
-
-	/* Spacing */
-	--offset: 0.15rem;  /* underline offset */
-	--radius: 1rem;     /* cell corners */
-	--corners: var(--radius);
-	--border: 0.05rem;
-	--border-inline: 0.05rem;
-	--border-block: 0.1rem;
-	--frame: 0.5rem;
-
-	--pad: 1.2rem;      /* inside a cell */
-	--blank: 3.2rem;    /* height of a row of empty cells */
-	--nav-height: 4rem; /* the fixed nav on mobile */
-
-	--space-xs: 0.3rem;
-	--space-s: 0.75rem;
-	--space-m: 1.5rem;
-	--space-l: 3rem;
-	--space-xl: 3.6rem;
-	--line-length: 36rem;
-
-	/* SVG */
-	--icon-gap: 0.15em;
-	--icon-size: 1em;
-
+	/* Summary */
+	--summary-block: 14rem;
 }
 
 body {
-	background-color: var(--black);
-	color: var(--black);
-	font-family: 'Newsreader', serif;
-	font-size: var(--text-body);
-	line-height: var(--leading-body);
-
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
 	row-gap: var(--frame);
@@ -95,7 +52,7 @@ header {
 
 
 h1 {
-	font-size: clamp(3rem, 20vw, 9rem);
+	font-size: var(--title-mobile);
 	font-weight: 500;
 	text-transform: uppercase;
 	letter-spacing: var(--tracking-caps);
@@ -110,7 +67,7 @@ h1 {
 		background-color: var(--paper);
 		border: var(--border) solid var(--stroke);
 		border-radius: var(--corners);
-		padding-block-start: 0.25em;
+		padding-block-start: var(--title-space);
 
 		align-items: center;
 		justify-items: center;
@@ -123,7 +80,7 @@ h1 {
 	}
 
 	@media (width > 768px) {
-		font-size: clamp(3rem, 16vw, 15rem);
+		font-size: var(--title-desktop);
 		grid-template-columns: repeat(6, 1fr);
 	}
 }
@@ -137,8 +94,7 @@ h1 {
 	&::before { content: ''; }
 
 	@media (width > 768px) {
-		/* min-block-size: calc((100vh - 2rem) / 3); */
-		min-block-size: 14rem;
+		min-block-size: var(--summary-block);
 	}
 }
 
@@ -268,13 +224,6 @@ details {
 	font-weight: 500;
 	text-transform: uppercase;
 	letter-spacing: var(--tracking-caps);
-}
-
-.uppercase {
-	font-weight: 500;
-	text-transform: uppercase;
-	letter-spacing: var(--tracking-caps);
-	color: var(--accent);
 }
 
 footer {

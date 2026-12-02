@@ -4,51 +4,13 @@
 @import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap');
 
 :root {
-	/* Color */
-	--paper: #FAF9F6;
-	--black: #000000;
-	--stroke: #D7D7D7;
-	--accent: #D63A1F;
-
-	/* Type scale */
-	--text-small: 0.8rem;
-	--text-nav: 1rem;
-	--text-body: 1.15rem;
-	--text-quote: 2rem;
-	--text-specimen: 2.1rem;
-	--text-punctuation: 2.5rem;
-	--text-title: 3.8rem;
-
-	--leading-body: 1.75;
-	--leading-quote: 1.45;
-	--leading-title: 1.2;
-	--leading-tight: 1.15;
-	--tracking-caps: 0.05em;
-
 	/* Spacing */
-	--offset: 0.15rem;  /* underline offset */
 	--radius: 1.75rem;     /* cell corners */
 	--corners: var(--radius) 0;
 	--border: 0.05rem;
-
-	--pad: 1.2rem;      /* inside a cell */
-	--blank: 3.2rem;    /* height of a row of empty cells */
-	--nav-height: 4rem; /* the fixed nav on mobile */
-
-	--space-xs: 0.3rem;
-	--space-s: 0.75rem;
-	--space-m: 1.5rem;
-	--space-l: 3rem;
-	--space-xl: 3.6rem;
-	--line-length: 36rem;
 }
 
 body {
-	background-color: var(--black);
-	color: var(--black);
-	font-family: 'Newsreader', serif;
-	font-size: var(--text-body);
-	line-height: var(--leading-body);
 	padding-block-start: var(--nav-height);
 
 	display: grid;
@@ -244,13 +206,6 @@ article {
 	}
 
 	em, cite { font-style: italic; }
-}
-
-.uppercase {
-	font-weight: 500;
-	text-transform: uppercase;
-	letter-spacing: var(--tracking-caps);
-	color: var(--accent);
 }
 
 article > section {
