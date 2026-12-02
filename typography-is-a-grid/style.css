@@ -43,21 +43,6 @@
 	--line-length: 36rem;
 }
 
-/* I want the Top link to glide back up instead of jumping, so I set scroll-behavior to smooth. */
-/* https://developer.mozilla.org/en-US/docs/Web/CSS/scroll-behavior */
-@media (prefers-reduced-motion: no-preference) {
-	html {
-		scroll-behavior: smooth;
-	}
-}
-
-/* I want highlighted text to use my rubric red, so selecting text feels like marking it in red ink. */
-/* https://developer.mozilla.org/en-US/docs/Web/CSS/::selection */
-::selection {
-	background-color: var(--red);
-	color: var(--paper);
-}
-
 body {
 	background-color: var(--black);
 	color: var(--black);

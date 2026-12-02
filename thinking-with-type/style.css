@@ -43,14 +43,6 @@
 	--line-length: 36rem;
 }
 
-/* I want the Top link to glide back up instead of jumping, so I set scroll-behavior to smooth. */
-/* https://developer.mozilla.org/en-US/docs/Web/CSS/scroll-behavior */
-@media (prefers-reduced-motion: no-preference) {
-	html {
-		scroll-behavior: smooth;
-	}
-}
-
 body {
 	background-color: var(--black);
 	color: var(--black);
