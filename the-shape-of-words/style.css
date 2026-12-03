@@ -174,6 +174,8 @@ article {
 	display: grid;
 
 	h2 {
+		/* I want to change the sticky color after it stucks to the top, but after asking AI, I think it is too hard to achieve only using HTML and CSS, so I gave up, but the chat is pasted below. */
+		/* AI help: https://github.com/Jasmine-chang77/binding/blob/main/ai-chats/02-change-sticky-stuck-color.md */
 		position: sticky;
 		inset-block-start: var(--nav-height);
 
@@ -222,6 +224,8 @@ article > section {
 
 	> :not(blockquote, dl, h2, .blank-row) {
 		background-color: var(--paper);
+		/* I want the text to keep a comfortable line length even when the box is very wide. I learned max() on the course site: it picks the bigger of two values. On a small screen the padding is just --pad. On a wide screen, the leftover space beyond --line-length (36rem) is split evenly on both sides, so the text stays about 36rem wide and centered. */
+		/* https://typography-interaction-2627.github.io/topic/responsive/#max */
 		padding-inline: max(var(--pad), calc((100% - var(--line-length)) / 2));
 	}
 
@@ -232,6 +236,8 @@ article > section {
 		border-block-start: var(--border) solid var(--stroke);
 	}
 
+	/* I want to close the paper box right before a blank row, so the paragraph gets a bottom border and padding. I learned :has() in class: with + inside, it looks "backwards" and selects an element that has a .blank-row right after it, like the section:has(+ ul) example. */
+	/* https://typography-interaction-2627.github.io/topic/css/#has-has-changed-things */
 	> :last-child:not(blockquote, dl, .blank-row),
 	> :not(blockquote, dl):has(+ .blank-row) {
 		padding-block-end: var(--space-xl);

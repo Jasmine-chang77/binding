@@ -1,3 +1,8 @@
+/* common.css — shared by all four pages (the landing page and the three readings). */
+/* I put the shared :root here: fonts, colors, the type scale, spacing, the corner radius and the red accent. This way every page uses the same values, and if I change one here, the whole reader follows. Each page only changes what is its own, like --corners on the Shape and Grid pages. */
+/* I didn't move the reading pages' layout here, even though the three readings use almost the same rules. The landing page has a different layout, so those rules would affect it too (it also has a header, a footer, an h1 made of spans, and .byline). I also use grid-area a lot: nav, byline, title and source are placed by name in each page's header grid. I think it is easier to understand when those names stay in the same file. So common.css only holds what every page shares and what isn't layout, and each page's style.css holds its own layout. */
+
+
 /* Newsreader */
 /* font-family: "Newsreader", serif; */
 /* <weight>: Use a value from 200 to 800 */
@@ -5,6 +10,7 @@
 
 /* Type classification specimens shared by all three directions. */
 @import url('https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400..700;1,400..700&family=Besley:ital,wght@0,400..900;1,400..900&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Cabin:ital,wght@0,400..700;1,400..700&family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Jost:ital,wght@0,100..900;1,100..900&display=swap');
+
 
 :root {
 	/* Color */
@@ -20,7 +26,6 @@
 	--text-quote: 2rem;
 	--text-specimen: 2.1rem;
 	--text-punctuation: 2.5rem;
-	--text-wordshape: 2.8rem;
 	--text-title: 3.75rem;
 
 	--leading-body: 1.75;
